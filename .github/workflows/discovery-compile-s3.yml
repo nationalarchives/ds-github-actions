@@ -41,7 +41,7 @@ jobs:
 
     steps:
       - name: set credentials for AWS
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: "${{ secrets.AWS_CODEDEPLOY_ARN }}"
           aws-region: "${{ env.region }}"
@@ -49,13 +49,13 @@ jobs:
 
       - name: checkout repo with release
         if: "${{ env.release != '' }}"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: "${{ env.release }}"
 
       - name: checkout repo with branch
         if: "${{ env.release == '' }}"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ env.branch }}
 

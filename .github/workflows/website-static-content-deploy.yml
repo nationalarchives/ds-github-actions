@@ -42,19 +42,19 @@ jobs:
     steps:
       - name: checkout repo with release
         if: "${{ inputs.release != '' }}"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: "${{ inputs.release }}"
 
       - name: checkout repo with branch
         if: "${{ inputs.release == '' }}"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.branch }}
 
       - name: Configure AWS Credentials
         id: creds
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           aws-region: "${{ inputs.region }}"
           role-to-assume: "${{ inputs.base_role }}"
@@ -110,7 +110,7 @@ jobs:
     environment: "${{ inputs.github-environment }}"
     steps:
       - name: Checkout ds-github-actions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           repository: nationalarchives/ds-github-actions
 
@@ -121,7 +121,7 @@ jobs:
           cp scripts/requirements-aws-cli.txt .
 
       - name: Install AWS CLI
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -133,7 +133,7 @@ jobs:
 
       - name: Configure AWS Credentials
         id: creds
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           aws-region: "${{ inputs.region }}"
           role-to-assume: "${{ inputs.base_role }}"
